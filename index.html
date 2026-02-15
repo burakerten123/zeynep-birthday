@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Zeynep 💖</title>
+
+<style>
+html,body{height:100%; margin:0;}
+
+body{
+  overflow:hidden;
+  background:
+    radial-gradient(1200px 800px at 30% 20%, rgba(255,79,163,.35), transparent 60%),
+    radial-gradient(900px 700px at 70% 80%, rgba(255,255,255,.18), transparent 55%),
+    linear-gradient(135deg, #12001f, #22002f 55%, #2a0038);
+  font-family: Segoe UI, Arial;
+  color:white;
+}
+
+/* Uçan kalpler */
+.floating-hearts{
+  position:fixed; inset:0;
+  pointer-events:none;
+  overflow:hidden;
+  z-index:1;
+}
+.fheart{
+  position:absolute;
+  left: var(--x);
+  bottom:-60px;
+  font-size: var(--s);
+  opacity:.85;
+  filter: drop-shadow(0 0 10px rgba(255,79,163,.35));
+  animation: floatUp var(--d) linear infinite;
+}
+@keyframes floatUp{
+  0%{ transform: translateY(0) translateX(0); opacity:0;}
+  10%{opacity:.85;}
+  100%{ transform: translateY(-115vh) translateX(var(--drift)); opacity:0;}
+}
+
+/* Kart */
+.card{
+  position:fixed;
+  left:50%; top:50%;
+  transform:translate(-50%,-50%);
+  text-align:center;
+  z-index:5;
+}
+
+.title{
+  font-size:60px;
+  font-weight:bold;
+  text-shadow:0 0 18px white,0 0 40px #ff4fa3;
+}
+
+#titleText{ display:inline-block; }
+.caret{ animation:blink 1s infinite; }
+@keyframes blink{50%{opacity:0;}}
+
+.sub{
+  font-size:24px;
+  min-height:40px;
+  text-shadow:0 0 18px rgba(255,79,163,.25);
+}
+
+/* Spotlight */
+.spotlight{
+  position:fixed; inset:0;
+  background: radial-gradient(circle at center, transparent 26%, rgba(0,0,0,.75) 78%);
+  opacity:0;
+  transition:opacity 900ms;
+  pointer-events:none;
+  z-index:4;
+}
+.spotlight.on{opacity:1;}
+
+.flash{
+  position:fixed; inset:0;
+  background:#ff69b4;
+  opacity:0;
+  transition:opacity 900ms;
+  pointer-events:none;
+  z-index:6;
+}
+</style>
+</head>
+
+<body>
+
+<div class="floating-hearts" id="hearts"></div>
+<div class="spotlight" id="spot"></div>
+<div class="flash" id="flash"></div>
+
+<div class="card">
+  <div class="title">
+    <span id="titleText"></span><span class="caret">|</span>
+  </div>
+  <div class="sub" id="subText"></div>
+</div>
+
+<script>
+
+/* Başlık yazı yazma */
+const title="ZEYNEP 💖";
+let i=0;
+const tEl=document.getElementById("titleText");
+const sub=document.getElementById("subText");
+
+function typeTitle(){
+  if(i<=title.length){
+    tEl.textContent=title.slice(0,i);
+    i++;
+    setTimeout(typeTitle,85);
+  }else{
+    document.querySelector(".caret").style.display="none";
+    typeInitialText();
+  }
+}
+typeTitle();
+
+/* İlk alt yazı */
+function typeInitialText(){
+  typeWriter("İyi ki doğdun… iyi ki senle tanışmışım. Mutlu yıllar! 💖");
+}
+
+/* Genel yazı yazma fonksiyonu */
+function typeWriter(text){
+  sub.textContent="";
+  let j=0;
+  function write(){
+    if(j<text.length){
+      sub.textContent += text.charAt(j);
+      j++;
+      setTimeout(write,50);
+    }
+  }
+  write();
+}
+
+/* 12 saniye sonra final mesaj */
+setTimeout(()=>{
+  document.getElementById("spot").classList.add("on");
+
+typeWriter("Sen doğduğun gün dünya biraz daha güzel oldu… İyi ki doğdun, iyi ki tanımışım seni 💖");
+
+
+
+  const f=document.getElementById("flash");
+  f.style.opacity="0.6";
+  setTimeout(()=>f.style.opacity="0",200);
+
+},6000);
+
+/* Uçan kalpler */
+const heartsBox=document.getElementById("hearts");
+const heartEmojis=["💗","💖","💕","💓"];
+
+function spawnHeart(){
+  const h=document.createElement("div");
+  h.className="fheart";
+  h.textContent=heartEmojis[(Math.random()*heartEmojis.length)|0];
+
+  const x=Math.random()*100;
+  const size=18+Math.random()*26;
+  const dur=10+Math.random()*10;
+  const drift=(Math.random()*80-40)+"px";
+
+  h.style.setProperty("--x",x+"vw");
+  h.style.setProperty("--s",size+"px");
+  h.style.setProperty("--d",dur+"s");
+  h.style.setProperty("--drift",drift);
+
+  heartsBox.appendChild(h);
+  setTimeout(()=>h.remove(),dur*1000);
+}
+
+for(let k=0;k<18;k++) setTimeout(spawnHeart,k*120);
+setInterval(spawnHeart,250);
+
+</script>
+
+</body>
+</html>
